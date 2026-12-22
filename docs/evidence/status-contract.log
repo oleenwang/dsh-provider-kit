@@ -1,0 +1,9 @@
+{
+  "contract": "D:\\deepseek-harness\\default-workspace\\dsh-provider-ecosystem\\dsh-provider-kit\\docs\\verification-status.json",
+  "verdict": "PASS",
+  "errors": 0,
+  "warnings": 0,
+  "findings": []
+}
+
+exit_code=0

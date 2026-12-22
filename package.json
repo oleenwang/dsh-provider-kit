@@ -1,0 +1,73 @@
+{
+  "name": "dsh-provider-kit",
+  "version": "0.1.0",
+  "description": "Shared contracts, provider registry and generic UI for DeepSeek Harness LLM provider plugins. Protocol-neutral: contains no upstream endpoint, header or pricing constant.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/client/index.d.ts",
+      "default": "./lib/client/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
+    "verify": "tsc --noEmit && tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\" && tsdown"
+  },
+  "engines": {
+    "node": ">=24.9",
+    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oleenwang/dsh-provider-kit.git"
+  },
+  "homepage": "https://github.com/oleenwang/dsh-provider-kit#readme",
+  "bugs": {
+    "url": "https://github.com/oleenwang/dsh-provider-kit/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "llm",
+    "provider",
+    "contract",
+    "registry"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "tsdown": "^0.22.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.2"
+  }
+}

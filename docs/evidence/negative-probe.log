@@ -1,0 +1,73 @@
+# Negative probe: duplicate-registration guard disabled in src/registry.ts
+✔ rotate prefers the preferred credential when it is usable (2.0961ms)
+✔ rotate skips a cooling credential (0.2218ms)
+✔ rotate returns undefined when nothing is usable (0.1844ms)
+✔ rotate honours a model-bound credential (0.169ms)
+✔ isUsable treats an expired cooldown as usable (0.1835ms)
+✔ markRejected puts the credential into cooldown and keeps the others (0.6282ms)
+✔ markRejected does not shorten an existing longer cooldown (0.3677ms)
+✔ markModelUnavailable only cools a credential bound to that model (0.3776ms)
+✔ backoffDelayMs grows exponentially and respects the ceiling (0.3718ms)
+✔ the kit has source files (0.5991ms)
+✔ the kit never imports a harness package (2.7234ms)
+✔ the client half never imports a harness client package (0.8539ms)
+✔ the client half only imports react as a runtime dependency (1.1419ms)
+✔ the host half imports nothing outside the kit (0.9306ms)
+✔ every own class name in the client half is prefixed dsh-kit- (0.797ms)
+✔ windowLabel falls back to the window kind (0.2117ms)
+✔ formatCount and formatUsd never render NaN (0.1607ms)
+✔ QuotaBar renders the used and limit values (26.722ms)
+✔ QuotaBar of a window without limit says used only (0.4596ms)
+✔ QuotaPanel of an empty snapshot renders the empty state (0.2519ms)
+✔ AccountList of no accounts renders the empty state (0.205ms)
+✔ AccountList renders one entry per account (0.4665ms)
+✔ UsageTable of no series renders the empty state (0.2827ms)
+✔ UsageTable renders one row per point (1.8779ms)
+✔ ModelMultiSelect renders a checkbox per model and reports toggles (0.5656ms)
+✔ SessionCost renders the amount and the request count (0.5432ms)
+✔ costOf prices tokens per million (0.2193ms)
+✔ costOf treats a missing price as zero instead of NaN (0.1944ms)
+✔ costOf never returns a negative cost (0.2026ms)
+✔ mergeUsageSeries sums points of the same date and sorts by date (0.3914ms)
+✔ totalsOf sums a series (0.2121ms)
+✔ quotaWindow refuses a negative used or limit (0.5406ms)
+✔ quotaWindow accepts a null limit (0.1503ms)
+✔ usedFraction clamps into [0, 1] and is 0 without a limit (0.2648ms)
+✔ isExhausted only holds for a published limit (1.0437ms)
+✔ register publishes a contract and list reports it (0.4796ms)
+✔ a disposer is idempotent and only removes its own registration (0.155ms)
+✖ a duplicate provider id is refused (0.7478ms)
+✔ an unsupported contract revision is refused (0.1703ms)
+✔ a malformed provider id is refused (0.1545ms)
+✔ snapshot reports a throwing provider as failed and keeps the others (0.5232ms)
+✔ snapshot of an empty registry is empty and does not reject (0.1149ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 41
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.7708
+
+✖ failing tests:
+
+test at .test-build\tests\registry.test.js:26:1
+✖ a duplicate provider id is refused (0.7478ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (ProviderRegistrationError).
+      at TestContext.<anonymous> (file:///D:/deepseek-harness/default-workspace/dsh-provider-ecosystem/dsh-provider-kit/.test-build/tests/registry.test.js:29:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [class ProviderRegistrationError extends Error],
+    operator: 'throws',
+    diff: 'simple'
+  }
+exit_code=1
+expected_nonzero_exit=true

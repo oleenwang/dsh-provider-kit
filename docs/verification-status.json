@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "subject": "dsh-provider-kit — shared provider contract, registry and generic UI kit",
+  "evidence_root": ".",
+  "tools": [
+    {
+      "name": "node",
+      "version": "24.9.0",
+      "source": "C:\\Users\\oleen\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe"
+    },
+    {
+      "name": "pnpm",
+      "version": "bundled with dsh-primary-runtime",
+      "source": "C:\\Users\\oleen\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\pnpm\\bin\\pnpm.mjs"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.2",
+      "source": "package.json devDependencies"
+    },
+    {
+      "name": "tsdown",
+      "version": "0.22.2",
+      "source": "package.json devDependencies"
+    }
+  ],
+  "claims": [
+    {
+      "id": "kit-typecheck",
+      "statement": "The kit source and tests type-check under strict TypeScript with no diagnostics.",
+      "status": "verified",
+      "scope": "tsconfig.json (strict, noUncheckedIndexedAccess, verbatimModuleSyntax) on Node 24 / Windows.",
+      "command": "pnpm exec tsc --noEmit",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "evidence/typecheck.log",
+          "kind": "log",
+          "note": "tsc --noEmit produced no output and exited 0."
+        }
+      ]
+    },
+    {
+      "id": "kit-test-suite",
+      "statement": "The kit test suite runs 42 tests and all 42 pass with zero failures.",
+      "status": "verified",
+      "scope": "tests/ compiled by tsconfig.test.json, executed with node --test --experimental-test-isolation=none.",
+      "command": "pnpm exec tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "evidence/test.log",
+          "kind": "test-report",
+          "note": "node --test summary: tests 42, pass 42, fail 0, exit_code=0."
+        }
+      ]
+    },
+    {
+      "id": "kit-build",
+      "statement": "tsdown builds the kit into lib/index.js and lib/client/index.js with type declarations.",
+      "status": "verified",
+      "scope": "tsdown.config.ts, esm output, es2022 target, dts enabled.",
+      "command": "pnpm exec tsdown",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "evidence/build.log",
+          "kind": "log",
+          "note": "Build succeeded; lib/index.js 13300 bytes and lib/client/index.js 8342 bytes plus .d.ts files were produced."
+        }
+      ]
+    },
+    {
+      "id": "kit-no-runtime-coupling",
+      "statement": "No kit source file imports a harness runtime package, and the client half imports react as its only external runtime dependency.",
+      "status": "verified",
+      "scope": "All .ts/.tsx/.js/.mjs files under src/.",
+      "command": "pnpm exec tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "evidence/test.log",
+          "kind": "test-report",
+          "note": "The five architecture guard tests in tests/architecture.test.ts pass as part of the 42-test run."
+        },
+        {
+          "path": "../tests/architecture.test.ts",
+          "kind": "source",
+          "note": "Guard source: rejects @deepseek-ai/* imports, rejects dsh-client-ui in the client half, and requires react to be the only external runtime import."
+        }
+      ]
+    },
+    {
+      "id": "kit-duplicate-registration-guard",
+      "statement": "The duplicate provider id guard in the registry is enforced by a test that turns red when the guard is disabled.",
+      "status": "verified",
+      "scope": "Negative probe on src/registry.ts: the duplicate check was short-circuited, the suite was rebuilt and rerun, then the guard was restored and the suite rerun green.",
+      "command": "pnpm exec tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
+      "exit_code": 1,
+      "expected_nonzero_exit": true,
+      "evidence": [
+        {
+          "path": "evidence/negative-probe.log",
+          "kind": "log",
+          "note": "With the guard disabled: tests 42, pass 41, fail 1, exit_code=1. After restoring the guard the same command exited 0 with 42/42 passing."
+        }
+      ]
+    },
+    {
+      "id": "kit-loads-in-real-dsh",
+      "statement": "The kit loads and renders inside a real DeepSeek Harness profile with both provider plugins active.",
+      "status": "asserted-pending",
+      "reason": "No DeepSeek Harness profile on this machine was modified to install the kit, the two provider forks or the hub, so no runtime load happened.",
+      "impact": "The kit's real-profile behaviour (plugin load order, slot registration, remote service wiring) is unproven; only the type, unit, build and architecture levels were checked."
+    },
+    {
+      "id": "kit-consumes-real-upstream-apis",
+      "statement": "The kit consumes real upstream provider APIs and reports their quota and usage.",
+      "status": "asserted-pending",
+      "reason": "The kit is protocol-neutral by design and the provider-specific API calls stay in the two provider repositories, which were not exercised against live upstreams in this round.",
+      "impact": "Quota and usage numbers shown by the kit are unverified against live upstream data; provider-level integration is asserted-pending in the provider repositories."
+    },
+    {
+      "id": "kit-ci-on-github",
+      "statement": "The kit passes a hosted GitHub Actions CI on every push.",
+      "status": "asserted-pending",
+      "reason": "No CI workflow was added to the repository and no remote run was observed.",
+      "impact": "Continuous integration evidence is absent; the local verification logs in docs/evidence are the only check that has actually been executed."
+    }
+  ]
+}
