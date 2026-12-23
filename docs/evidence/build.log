@@ -5,13 +5,13 @@
 ℹ tsconfig: tsconfig.json
 ℹ Build start
 ℹ Cleaning 9 files
-ℹ lib\index.js                 13.30 kB │ gzip: 4.70 kB
-ℹ lib\client\index.js           8.34 kB │ gzip: 2.41 kB
-ℹ lib\index.js.map             31.43 kB │ gzip: 9.76 kB
-ℹ lib\client\index.js.map      14.18 kB │ gzip: 4.39 kB
-ℹ lib\index.d.ts                8.93 kB │ gzip: 3.13 kB
-ℹ lib\client\index.d.ts         1.80 kB │ gzip: 0.72 kB
-ℹ lib\contracts-suwVgHsG.d.ts   8.85 kB │ gzip: 3.22 kB
-ℹ 7 files, total: 86.83 kB
-✔ Build complete in 1685ms
+ℹ lib\index.js                 13.87 kB │ gzip:  4.91 kB
+ℹ lib\client\index.js           8.34 kB │ gzip:  2.41 kB
+ℹ lib\index.js.map             32.26 kB │ gzip: 10.02 kB
+ℹ lib\client\index.js.map      14.18 kB │ gzip:  4.39 kB
+ℹ lib\index.d.ts                8.93 kB │ gzip:  3.13 kB
+ℹ lib\client\index.d.ts         1.80 kB │ gzip:  0.72 kB
+ℹ lib\contracts-suwVgHsG.d.ts   8.85 kB │ gzip:  3.22 kB
+ℹ 7 files, total: 88.23 kB
+✔ Build complete in 1534ms
 exit_code=0

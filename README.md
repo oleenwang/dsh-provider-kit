@@ -75,6 +75,11 @@ The components are pure functions of their props, use only `react`, and style
 themselves with the host's `--dsw-alias-*` theme tokens. They never import a
 `@deepseek-ai/dsh-client-ui-*` package.
 
+The kit's own component copy is **English only**. Localised labels belong to
+the layer that renders them (the hub registers a locale namespace); the kit
+deliberately ships no translation bundle so that it stays protocol- and
+locale-neutral.
+
 ## Versioning
 
 The package version and the contract revision are independent. A provider
@@ -98,7 +103,7 @@ unchanged.
 claim carries its evidence grade (`verified`, `asserted`, `asserted-pending`)
 and the raw logs live in [`docs/evidence/`](docs/evidence/).
 
-Currently **verified** on this machine: type-check clean, 42/42 unit tests
+Currently **verified** on this machine: type-check clean, 45/45 unit tests
 pass, `tsdown` build succeeds, and a negative probe that disables the
 duplicate-registration guard turns exactly one test red (exit code 1) before
 the guard is restored.

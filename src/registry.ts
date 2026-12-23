@@ -160,6 +160,24 @@ export class ProviderRegistry {
 const REGISTRY_KEY = Symbol.for('dsh.provider-kit.registry')
 
 /**
+ * Structural check for a registry-like value.
+ *
+ * `instanceof ProviderRegistry` fails when a second copy of this package is
+ * loaded in the same process (bundled twice, different realms), which would
+ * create a second registry and split the providers across two registries.
+ * Duck-typing keeps one registry in that case.
+ */
+function isRegistry(value: unknown): value is ProviderRegistry {
+  if (typeof value !== 'object' || value === null) return false
+  const candidate = value as Partial<ProviderRegistry>
+  return (
+    typeof candidate.register === 'function' &&
+    typeof candidate.list === 'function' &&
+    typeof candidate.snapshot === 'function'
+  )
+}
+
+/**
  * The process-wide registry.
  *
  * Backed by a `globalThis` symbol so that duplicated copies of this package in
@@ -168,7 +186,7 @@ const REGISTRY_KEY = Symbol.for('dsh.provider-kit.registry')
 export function providerRegistry(): ProviderRegistry {
   const host = globalThis as Record<symbol, unknown>
   const existing = host[REGISTRY_KEY]
-  if (existing instanceof ProviderRegistry) return existing
+  if (isRegistry(existing)) return existing
   const created = new ProviderRegistry()
   host[REGISTRY_KEY] = created
   return created

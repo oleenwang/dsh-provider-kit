@@ -42,7 +42,7 @@
     },
     {
       "id": "kit-test-suite",
-      "statement": "The kit test suite runs 42 tests and all 42 pass with zero failures.",
+      "statement": "The kit test suite runs 45 tests and all 45 pass with zero failures.",
       "status": "verified",
       "scope": "tests/ compiled by tsconfig.test.json, executed with node --test --experimental-test-isolation=none.",
       "command": "pnpm exec tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
@@ -51,7 +51,7 @@
         {
           "path": "evidence/test.log",
           "kind": "test-report",
-          "note": "node --test summary: tests 42, pass 42, fail 0, exit_code=0."
+          "note": "node --test summary: tests 45, pass 45, fail 0, exit_code=0."
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "path": "evidence/test.log",
           "kind": "test-report",
-          "note": "The five architecture guard tests in tests/architecture.test.ts pass as part of the 42-test run."
+          "note": "The six architecture guard tests in tests/architecture.test.ts pass as part of the 45-test run."
         },
         {
           "path": "../tests/architecture.test.ts",
@@ -102,7 +102,22 @@
         {
           "path": "evidence/negative-probe.log",
           "kind": "log",
-          "note": "With the guard disabled: tests 42, pass 41, fail 1, exit_code=1. After restoring the guard the same command exited 0 with 42/42 passing."
+          "note": "With the guard disabled: tests 45, pass 44, fail 1, exit_code=1. After restoring the guard the same command exited 0 with 45/45 passing."
+        }
+      ]
+    },
+    {
+      "id": "kit-single-process-registry",
+      "statement": "The process-wide registry is reused across calls and across duplicated copies of this package, so providers never split into two registries.",
+      "status": "verified",
+      "scope": "src/registry.ts providerRegistry(): the stored value is accepted by a structural check (register/list/snapshot are functions) instead of an instanceof check, because instanceof fails when the package is loaded twice in one process.",
+      "command": "pnpm exec tsc -p tsconfig.test.json && node --test --experimental-test-isolation=none \".test-build/tests/**/*.test.js\"",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "evidence/test.log",
+          "kind": "test-report",
+          "note": "Three registry-identity tests pass: the process-wide registry is the same instance on every call, a registry-like value from another copy is reused, and a value that is not registry-like is replaced."
         }
       ]
     },
