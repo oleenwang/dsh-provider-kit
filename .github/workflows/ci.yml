@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # `pretest` compiles the test sources first, so the runner executes the
+      # emitted JavaScript, not the TypeScript sources.
+      - run: npm test
+      - run: npm run build
+      # The published package IS lib/ (`files` + `main` + `exports`), so a source
+      # change that is never rebuilt ships dead code. This repository does not
+      # track lib/, so the gate checks the packed CONTENT instead of comparing
+      # build output byte for byte.
+      - run: npm run check:pack
